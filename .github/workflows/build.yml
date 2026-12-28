@@ -28,6 +28,16 @@ jobs:
           ls -la app/build/outputs/apk/release/
           cp app/build/outputs/apk/release/app-release-unsigned.apk "speaker-nfc-connect-${GITHUB_RUN_NUMBER}-unsigned.apk"
 
+      # The APK is also written into the log as text, so it can be fetched where
+      # artifact downloads are not reachable. It is unsigned and holds only public code.
+      - name: Print the unsigned APK as base64
+        run: |
+          F="speaker-nfc-connect-${GITHUB_RUN_NUMBER}-unsigned.apk"
+          echo "APK_SHA256 $(sha256sum "$F" | cut -d' ' -f1)"
+          echo "APK_BEGIN"
+          base64 -w 100 "$F" | sed 's/^/APK|/'
+          echo "APK_END"
+
       - uses: actions/upload-artifact@v4
         with:
           name: speaker-nfc-connect-apk
