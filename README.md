@@ -31,7 +31,9 @@ The NDEF parser (`TagParser.java`) is plain Java and has unit tests:
 Android only installs an update over the old app if both are signed with the **same key**.
 The key (`speaker-nfc-release.jks`, alias `speakernfc`) and its password are kept privately by the owner, never in this repository.
 
-To release: download the unsigned APK from the Actions run, then sign it with that key:
+To release: take the unsigned APK from the Actions run (an artifact, and also printed as
+base64 between `APK_BEGIN` and `APK_END` in the log), then sign it with that key using
+`apksigner` (or any apksig-based tool), v2 scheme:
 
 ```
 apksigner sign --ks speaker-nfc-release.jks --ks-key-alias speakernfc \
